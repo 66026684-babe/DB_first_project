@@ -1,10 +1,12 @@
 const mysql = require('mysql2')
-
-const pool=mysql.createPool({
-    host:'localhost',
-    user:'webtech',
-    password:'1234',
-    database:'classicmodels',
+require('dotenv').config()
+ 
+const pool = mysql.createPool({
+    host: process.env.HOST,
+    user: process.env.USERDB,
+    password: process.env.PASSWORDDB,
+    database: process.env.DATABASENAME,
 })
-
-module.exports=pool.promise()
+ 
+module.exports = pool.promise()
+ 
